@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-iam-drift-auditor"
+version = "0.1.0"
+description = "Static Terraform HCL and IAM JSON Policy-as-Code auditor with PR security drift detection, ISO/IEC 27001 Annex A mapping, and CI merge-gate enforcement."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    {name = "Alejandro Montejo de Luna"}
+]
+dependencies = [
+    "pydantic>=2.10.0",
+    "matplotlib>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+cloud-iam-audit = "cloud_iam_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

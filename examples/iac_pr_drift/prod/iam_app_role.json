@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EmergencyHotfixAdmin",
+      "Effect": "Allow",
+      "Action": ["*"],
+      "Resource": ["*"]
+    },
+    {
+      "Sid": "PassRoleWildcard",
+      "Effect": "Allow",
+      "Action": ["iam:PassRole"],
+      "Resource": ["*"]
+    }
+  ]
+}

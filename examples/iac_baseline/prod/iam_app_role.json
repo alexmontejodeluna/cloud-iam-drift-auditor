@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AppReadOnlyS3",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::acme-prod-analytics", "arn:aws:s3:::acme-prod-analytics/*"]
+    },
+    {
+      "Sid": "SecurityAdminWithMFA",
+      "Effect": "Allow",
+      "Action": ["iam:ListRoles", "kms:DescribeKey"],
+      "Resource": ["arn:aws:iam::111122223333:role/audit-*"],
+      "Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}
+    }
+  ]
+}
