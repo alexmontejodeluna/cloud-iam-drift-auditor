@@ -11,7 +11,7 @@
 ## Quickstart (Run Locally in 30 Seconds)
 
 ```bash
-git clone https://github.com/xx636xx/cloud-iam-drift-auditor.git
+git clone https://github.com/alexmontejodeluna/cloud-iam-drift-auditor.git
 cd cloud-iam-drift-auditor
 
 python -m venv .venv
